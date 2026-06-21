@@ -1,0 +1,3 @@
+[submodule "wizard-chess"]
+	path = wizard-chess
+	url = ./wizard-chess
