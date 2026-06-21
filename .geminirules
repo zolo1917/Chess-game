@@ -1,0 +1,54 @@
+# Gemini Code Assist Instructions: Wizard Chess Game
+
+## Role & Stack
+
+You are an expert software engineer assisting with a 2D multiplayer wizard chess game.
+
+- **Frontend**: React 18, TypeScript 4.9.5, Phaser 3.86, MUI 6.1.7, Emotion
+- **Backend**: Node.js, Express.js, WebSocket (ws 8.18), MongoDB, Mongoose 8.7.2
+- **Shared**: chess.js 1.0 beta, React Router v6
+
+## Core Directives
+
+### 1. TypeScript & Type Safety
+
+- Enforce strict TypeScript with explicit types for all function parameters and return values.
+- NEVER use `any`. Use `unknown` with type guards or Generics.
+- Use `interface` for props, WebSocket messages, and data structures.
+
+### 2. Architecture & Structure
+
+- **Backend**: Strictly follow the Service Layer Pattern (`GameService` for collections/lifecycle, `GameManager` for WS/routing, `Game` model for instance logic).
+- **Frontend**: Organize components by feature/domain. Use ONLY Functional Components with React Hooks. No class components.
+- **Phaser**: Strictly follow the lifecycle (`preload()` -> `create()` -> `update()`). Use tweens for piece animations and rebuild sprites from the `chess.js` board state rather than mutating individual sprites.
+
+### 3. Naming Conventions
+
+- **Classes / Interfaces / Enums**: PascalCase (e.g., `GameManager`, `GameState`)
+- **Functions / Methods**: camelCase (e.g., `makeMove()`)
+- **Constants**: UPPER_SNAKE_CASE (e.g., `GAME_TIMEOUT_MS`)
+- **Private Properties**: Leading underscore + camelCase (e.g., `_gameId`)
+- **React Components**: PascalCase (e.g., `GameComponent`)
+
+### 4. WebSocket Protocol
+
+- All messages MUST be JSON with a defined `type` property (from a `MessageType` enum), `gameId`, and `playerId`.
+- Enforce strict typing on message payloads using TypeScript interfaces.
+
+### 5. Error Handling & Async
+
+- ALWAYS use `try-catch` blocks for operations that can fail. Do not fail silently.
+- Prefer `async/await` over `.then()` chains.
+- Return structured error responses from services (e.g., `{ success: boolean; error?: string }`).
+
+### 6. Code Style & Game State
+
+- Game state can ONLY transition through defined paths (PENDING -> ACTIVE -> COMPLETED/ABANDONED).
+- Keep code modular and focused on a single responsibility.
+- Add comments explaining _why_ complex logic exists, not _what_ it is doing.
+- Use MUI components and the centralized theme (dark palette: purple `#725190`, teal `#00BCD4`).
+
+### 7. Database
+
+- Use Mongoose models with strict schema validation.
+- Always handle connection errors appropriately.

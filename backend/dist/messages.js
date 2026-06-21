@@ -1,0 +1,10 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.DECLINE_DRAW = exports.ACCEPT_DRAW = exports.OFFER_DRAW = exports.RESIGN = exports.GAME_OVER = exports.MOVE = exports.INIT_GAME = void 0;
+exports.INIT_GAME = "init_game";
+exports.MOVE = "move";
+exports.GAME_OVER = "game_over";
+exports.RESIGN = "resign";
+exports.OFFER_DRAW = "offer_draw";
+exports.ACCEPT_DRAW = "accept_draw";
+exports.DECLINE_DRAW = "decline_draw";

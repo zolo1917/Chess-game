@@ -1,0 +1,28 @@
+# Base image
+FROM node:18-alpine
+
+# Create app directory
+WORKDIR /usr/src/app
+
+# Install app dependencies
+# Copy package.json and package-lock.json first for better caching
+COPY package*.json ./
+
+# Install dependencies
+RUN npm ci
+
+# Copy source code
+COPY . .
+
+# Build if using TypeScript
+RUN npm run build
+
+# Build TypeScript if you're using it
+# RUN npm run build
+
+# Expose ports
+EXPOSE 3000
+EXPOSE 8080
+
+# Start the application
+CMD [ "node", "dist/server.js" ]
